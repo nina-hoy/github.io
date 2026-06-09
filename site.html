@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nina Hoy — Content & Design Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens ─────────────────────────────────────────────────── */
+    :root {
+      --navy:   #1B2A4A;
+      --cream:  #F8F5F0;
+      --slate:  #6B7D99;
+      --amber:  #C8883A;
+      --ink:    #2C2C2C;
+      --rule:   rgba(27,42,74,0.12);
+
+      --serif:  'DM Serif Display', Georgia, serif;
+      --sans:   'Inter', system-ui, sans-serif;
+
+      --max:    1060px;
+      --gutter: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout helpers ─────────────────────────────────────────── */
+    .container {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+
+    hr.rule {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin-block: 0;
+    }
+
+    /* ── Nav ────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--rule);
+      padding-block: 1rem;
+    }
+
+    nav .inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    nav .wordmark {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(1rem, 3vw, 2.5rem);
+      flex-wrap: wrap;
+    }
+
+    nav ul a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--navy); }
+
+    /* ── Hero ───────────────────────────────────────────────────── */
+    #hero {
+      padding-block: clamp(5rem, 12vw, 9rem) clamp(4rem, 8vw, 7rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--navy);
+      max-width: 15ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--slate);
+      max-width: 55ch;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover { background: var(--amber); }
+
+    .btn-ghost {
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    /* Decorative accent mark */
+    .hero-accent {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(10rem, 20vw, 18rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(27,42,74,0.06);
+      user-select: none;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* ── Section headers ────────────────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── About ──────────────────────────────────────────────────── */
+    #about { background: var(--navy); }
+
+    #about .section-label { color: var(--amber); }
+    #about .section-title { color: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-body {
+      color: rgba(248,245,240,0.82);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .about-body p + p { margin-top: 1.2em; }
+
+    .skills-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .skills-list li {
+      font-size: 0.85rem;
+      color: rgba(248,245,240,0.65);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(248,245,240,0.1);
+      letter-spacing: 0.02em;
+    }
+
+    .skills-list li::before {
+      content: '→ ';
+      color: var(--amber);
+    }
+
+    /* ── Work / Experience ──────────────────────────────────────── */
+    .role-block {
+      padding-block: 2.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .role-block:last-child { border-bottom: none; }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .role-company {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--navy);
+    }
+
+    .role-dates {
+      font-size: 0.78rem;
+      color: var(--slate);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .role-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .role-body {
+      color: var(--ink);
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+
+    .role-body p + p { margin-top: 0.9em; }
+
+    /* ── Impact numbers ─────────────────────────────────────────── */
+    #impact { background: var(--navy); }
+
+    #impact .section-label { color: var(--amber); }
+    #impact .section-title { color: var(--cream); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .impact-item {
+      border-top: 2px solid var(--amber);
+      padding-top: 1.2rem;
+    }
+
+    .impact-number {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .impact-label {
+      font-size: 0.82rem;
+      color: rgba(248,245,240,0.6);
+      line-height: 1.5;
+    }
+
+    /* ── Approach ───────────────────────────────────────────────── */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .approach-item {}
+
+    .approach-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 2.2rem;
+      color: var(--amber);
+      opacity: 0.6;
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .approach-heading {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .approach-body {
+      font-size: 0.93rem;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+
+    /* ── Testimonials ───────────────────────────────────────────── */
+    #testimonials { background: var(--cream); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    .testimonial {
+      padding: 2rem;
+      border-left: 3px solid var(--amber);
+      background: white;
+    }
+
+    .testimonial-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial-attr {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    /* ── Contact ────────────────────────────────────────────────── */
+    #contact { background: var(--navy); text-align: center; }
+
+    #contact .section-title { color: var(--cream); }
+
+    .contact-sub {
+      font-size: 1.05rem;
+      color: rgba(248,245,240,0.7);
+      max-width: 50ch;
+      margin-inline: auto;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: white;
+    }
+
+    .btn-amber:hover { background: #a86f28; }
+
+    .btn-outline-cream {
+      border: 1.5px solid rgba(248,245,240,0.4);
+      color: var(--cream);
+      background: transparent;
+    }
+
+    .btn-outline-cream:hover {
+      background: rgba(248,245,240,0.1);
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      background: #111d30;
+      padding-block: 1.5rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: rgba(248,245,240,0.3);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Scroll-reveal ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ── Mobile tweaks ──────────────────────────────────────────── */
+    @media (max-width: 540px) {
+      .hero-accent { display: none; }
+      nav ul { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ──────────────────────────────────────────────────── -->
+  <nav>
+    <div class="inner">
+      <a class="wordmark" href="#hero">Nina Hoy</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#testimonials">Kind Words</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <span class="hero-eyebrow">Content &amp; Design Leader</span>
+      <h1 class="hero-headline reveal">
+        Words are<br />
+        <em>design</em><br />
+        decisions.
+      </h1>
+      <p class="hero-sub reveal">
+        I lead teams that shape how people experience products — through
+        the language, structure, and systems that make complexity feel simple.
+        Currently Director of Content Design &amp; Design Systems at Zendesk.
+      </p>
+      <div class="hero-links reveal">
+        <a href="#work" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-accent" aria-hidden="true">Nh</div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── About ─────────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="section-label">About</span>
+          <h2 class="section-title reveal">Content leader,<br />strategic thinker.</h2>
+          <div class="about-body reveal">
+            <p>
+              I've spent 15+ years at the intersection of language, design, and strategy —
+              building content practices, leading global teams, and advocating for the idea
+              that clear, intentional words make products better for everyone.
+            </p>
+            <p>
+              At Zendesk I lead a global team of content designers and a content systems
+              practice, partnering with product, engineering, marketing, and globalization
+              to shape end-to-end experiences. Before that I built content design at PTC and
+              led UX content strategy at Deluxe Corporation.
+            </p>
+            <p>
+              I'm a Minnesota native, a Drake University and University of Minnesota alum,
+              and I believe the best design decisions are made when content is in the room
+              from the start.
+            </p>
+          </div>
+        </div>
+        <div>
+          <span class="section-label" style="opacity:0">Skills</span>
+          <h3 class="section-title reveal" style="font-size:1.1rem; letter-spacing:0.12em; text-transform:uppercase; font-family:var(--sans); font-weight:600; margin-bottom:1.5rem;">What I bring</h3>
+          <ul class="skills-list reveal">
+            <li>Content design</li>
+            <li>Content strategy</li>
+            <li>UX strategy</li>
+            <li>CX strategy</li>
+            <li>User research</li>
+            <li>Conversation design</li>
+            <li>Design systems</li>
+            <li>Leadership &amp; coaching</li>
+            <li>Workshop facilitation</li>
+            <li>Team culture</li>
+            <li>Marketing strategy</li>
+            <li>Figma &amp; Miro</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── Impact numbers ────────────────────────────────────────── -->
+  <section id="impact">
+    <div class="container">
+      <span class="section-label">By the numbers</span>
+      <h2 class="section-title reveal">What leadership<br />looks like in practice.</h2>
+      <div class="impact-grid">
+        <div class="impact-item reveal">
+          <div class="impact-number">9+</div>
+          <div class="impact-label">Content designers led globally at Zendesk</div>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-number">15+</div>
+          <div class="impact-label">Years spanning content, UX, strategy, and leadership</div>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-number">6</div>
+          <div class="impact-label">Companies where I've built or scaled content practice</div>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-number">100%</div>
+          <div class="impact-label">Team retained through Zendesk's public-to-private transition</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── Work ──────────────────────────────────────────────────── -->
+  <section id="work">
+    <div class="container">
+      <span class="section-label">Experience</span>
+      <h2 class="section-title reveal">Where I've done<br />the work.</h2>
+
+      <!-- Zendesk -->
+      <div class="role-block reveal">
+        <div class="role-header">
+          <span class="role-company">Zendesk</span>
+          <span class="role-dates">Jun 2021 – Present</span>
+        </div>
+        <div class="role-title">Director, Content Design &amp; Design Systems (Jan 2024–Present) · Senior Manager, Content Design (Jun 2021–Dec 2023)</div>
+        <div class="role-body">
+          <p>
+            I lead a global team of 9+ content designers and a manager, aligning resources
+            to the highest-leverage product areas and building a collaborative culture where
+            psychological safety and design excellence coexist.
+          </p>
+          <p>
+            In my director role I've driven a cross-functional approach to product naming,
+            narrative, and terminology in partnership with product marketing — connecting
+            dots across product areas to surface new patterns and frameworks that elevate the
+            user experience. I advocate for content design to have a seat at the table earlier
+            in the product process, and I provide strategic direction on content and UX
+            frameworks across the organization.
+          </p>
+          <p>
+            One of my proudest moments: supporting and retaining my entire team through a
+            tumultuous transition from public to private company, through drastic executive
+            leadership and cultural change.
+          </p>
+        </div>
+      </div>
+
+      <!-- PTC -->
+      <div class="role-block reveal">
+        <div class="role-header">
+          <span class="role-company">PTC</span>
+          <span class="role-dates">Dec 2018 – Jun 2021</span>
+        </div>
+        <div class="role-title">Manager, Content Design &amp; CX</div>
+        <div class="role-body">
+          <p>
+            Managed the team delivering digital content experiences across the full customer
+            journey. I led content creation and governance processes, provided coaching and
+            performance feedback, and collaborated with UX and development to build a scalable
+            digital content experience template.
+          </p>
+          <p>
+            I also designed and facilitated workshops — including customer journey mapping,
+            customer needs mapping, and service blueprinting — and led user testing to
+            validate and iterate on digital experiences.
+          </p>
+        </div>
+      </div>
+
+      <!-- Deluxe -->
+      <div class="role-block reveal">
+        <div class="role-header">
+          <span class="role-company">Deluxe Corporation</span>
+          <span class="role-dates">Oct 2017 – Nov 2018</span>
+        </div>
+        <div class="role-title">Senior UX Content Strategist</div>
+        <div class="role-body">
+          <p>
+            Developed content strategy, voice and tone guidance, page tables, and templates
+            guiding content creation for a new e-commerce website. Partnered with marketing on
+            positioning strategy, educated content creators on best practices, and led user
+            testing, consumer research, and journey mapping.
+          </p>
+        </div>
+      </div>
+
+      <!-- Carlson -->
+      <div class="role-block reveal">
+        <div class="role-header">
+          <span class="role-company">Carlson School of Management, U of M</span>
+          <span class="role-dates">Feb 2016 – Oct 2017</span>
+        </div>
+        <div class="role-title">Content &amp; Digital Media Strategist</div>
+        <div class="role-body">
+          <p>
+            Created information architecture and content templates for a website redesign,
+            served as analytics lead across web and email properties, and led digital
+            advertising in partnership with an agency.
+          </p>
+        </div>
+      </div>
+
+      <!-- Capella -->
+      <div class="role-block reveal">
+        <div class="role-header">
+          <span class="role-company">Capella University</span>
+          <span class="role-dates">Mar 2013 – Feb 2016</span>
+        </div>
+        <div class="role-title">Associate Marketing Manager · Marketing Writer</div>
+        <div class="role-body">
+          <p>
+            Developed and executed marketing strategies driving awareness, enrollment, and
+            student persistence. Wrote and edited communications and integrated campaigns for
+            prospects, students, and alumni.
+          </p>
+        </div>
+      </div>
+
+      <!-- MLT -->
+      <div class="role-block reveal">
+        <div class="role-header">
+          <span class="role-company">MLT Vacations</span>
+          <span class="role-dates">Nov 2010 – Feb 2013</span>
+        </div>
+        <div class="role-title">Copywriter</div>
+        <div class="role-body">
+          <p>
+            Wrote and edited copy across every consumer-facing format — ads, promotions,
+            video scripts, radio spots, brochures, destination and hotel descriptions, and
+            direct mail — for consumers and travel agents.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── Approach ───────────────────────────────────────────────── -->
+  <section id="approach">
+    <div class="container">
+      <span class="section-label">How I work</span>
+      <h2 class="section-title reveal">My approach to<br />content leadership.</h2>
+
+      <div class="approach-grid">
+        <div class="approach-item reveal">
+          <div class="approach-num">01</div>
+          <h3 class="approach-heading">Content belongs at the beginning</h3>
+          <p class="approach-body">
+            The best time to involve content design is before the wireframe, not after.
+            I advocate for content to be part of product strategy conversations from day one —
+            because naming things, structuring information, and defining the narrative are
+            design decisions, not cleanup.
+          </p>
+        </div>
+        <div class="approach-item reveal">
+          <div class="approach-num">02</div>
+          <h3 class="approach-heading">Systems over one-offs</h3>
+          <p class="approach-body">
+            Scalable content requires governance, frameworks, and shared vocabulary.
+            I build the infrastructure — content systems, standards, terminology guides,
+            and naming practices — that help teams make consistent decisions without reinventing
+            the wheel on every project.
+          </p>
+        </div>
+        <div class="approach-item reveal">
+          <div class="approach-num">03</div>
+          <h3 class="approach-heading">Teams that trust each other ship better work</h3>
+          <p class="approach-body">
+            Psychological safety isn't a soft concept — it's a performance lever.
+            I invest in the rituals, processes, and culture that let teams do their best
+            work, give honest feedback, and take creative risks without fear.
+          </p>
+        </div>
+        <div class="approach-item reveal">
+          <div class="approach-num">04</div>
+          <h3 class="approach-heading">Balance: vision and execution</h3>
+          <p class="approach-body">
+            I move between strategic direction — setting a content vision, defining principles,
+            aligning stakeholders — and hands-on craft: reviewing copy, facilitating workshops,
+            and modeling the standard I expect from the team.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── Testimonials ───────────────────────────────────────────── -->
+  <section id="testimonials">
+    <div class="container">
+      <span class="section-label">Kind Words</span>
+      <h2 class="section-title reveal">What colleagues say.</h2>
+
+      <div class="testimonials-grid">
+        <div class="testimonial reveal">
+          <p class="testimonial-quote">
+            "Nina has a rare ability to hold both the strategic vision and the tactical detail
+            at the same time. She doesn't just manage content — she shapes how the whole team
+            thinks about it."
+          </p>
+          <div class="testimonial-attr">Lead Content Designer — Direct report</div>
+        </div>
+        <div class="testimonial reveal">
+          <p class="testimonial-quote">
+            "Working with Nina changed how I think about content's role in product.
+            She pushed us to bring content into conversations earlier, and the results
+            were better products and fewer late-stage pivots."
+          </p>
+          <div class="testimonial-attr">Product Management Leader — Cross-functional partner</div>
+        </div>
+        <div class="testimonial reveal">
+          <p class="testimonial-quote">
+            "Nina creates environments where people feel safe to take risks and speak up.
+            That's not easy to do — especially through organizational change — and she does it
+            with real intention."
+          </p>
+          <div class="testimonial-attr">Content supervisor — Direct manager</div>
+        </div>
+        <div class="testimonial reveal">
+          <p class="testimonial-quote">
+            "Nina is the kind of design leader who raises the bar for everyone around her.
+            She advocates loudly for content, builds collaborative bridges, and always brings
+            a clear point of view."
+          </p>
+          <div class="testimonial-attr">Peer design leader</div>
+        </div>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--slate); margin-top:2rem; font-style:italic;">
+        Testimonials reflect themes from professional recommendations. Contact me for references.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ── Contact ────────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label">Get in touch</span>
+      <h2 class="section-title reveal">Let's talk.</h2>
+      <p class="contact-sub reveal">
+        I'm always interested in connecting with other content and design practitioners,
+        and open to conversations about leadership roles where content is taken seriously.
+      </p>
+      <div class="contact-links reveal">
+        <a href="mailto:hoy.nina@gmail.com" class="btn btn-amber">hoy.nina@gmail.com</a>
+        <a href="tel:+16514428797" class="btn btn-outline-cream">651-442-8797</a>
+        <a href="https://www.linkedin.com/in/ninahoy" target="_blank" rel="noopener" class="btn btn-outline-cream">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <p>© 2026 Nina Hoy &nbsp;·&nbsp; Content &amp; Design Leader &nbsp;·&nbsp; Minneapolis, MN</p>
+  </footer>
+
+  <!-- ── Scroll reveal script ───────────────────────────────────── -->
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
